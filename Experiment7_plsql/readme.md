@@ -33,7 +33,19 @@ END;
 - Declare two numeric variables and initialize them.
 - Use an `IF` statement to compare the values.
 - Display the greater number using `DBMS_OUTPUT.PUT_LINE`.
-
+```
+DECLARE
+    a NUMBER := &a;
+    b NUMBER := &b;
+BEGIN
+    IF a > b THEN
+        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || a);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || b);
+    END IF;
+END;
+/
+```
 **Expected Output:**  
 Greater number is: 80
 
@@ -46,7 +58,21 @@ Greater number is: 80
 - Initialize a `sum` variable to 0.
 - Use a `WHILE` loop to iterate from 1 to `n`, adding each number to the sum.
 - Display the result using `DBMS_OUTPUT.PUT_LINE`.
+```
+DECLARE
+    n NUMBER := &n;
+    i NUMBER := 1;
+    s NUMBER := 0;
+BEGIN
+    WHILE i <= n LOOP
+        s := s + i;
+        i := i + 1;
+    END LOOP;
 
+    DBMS_OUTPUT.PUT_LINE('Sum is: ' || s);
+END;
+/
+```
 **Expected Output:**  
 Sum of first 10 natural numbers is: 55
 
@@ -59,7 +85,31 @@ Sum of first 10 natural numbers is: 55
 - Initialize the first two Fibonacci numbers (0 and 1).
 - Use a loop to generate the next terms using the formula `c = a + b`.
 - Print each term in the series.
+```
+DECLARE
+    a NUMBER := 0;
+    b NUMBER := 1;
+    c NUMBER;
+    n NUMBER := &n;
+    i NUMBER := 1;
+BEGIN
+    WHILE i <= n LOOP
+        IF i = n THEN
+            DBMS_OUTPUT.PUT(a);
+        ELSE
+            DBMS_OUTPUT.PUT(a || ', ');
+        END IF;
 
+        c := a + b;
+        a := b;
+        b := c;
+        i := i + 1;
+    END LOOP;
+
+    DBMS_OUTPUT.NEW_LINE;
+END;
+/
+```
 **Expected Output:**  
 n = 7  
 Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
@@ -72,7 +122,20 @@ Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
 - Declare a variable `n` and assign a value (e.g., 1535).
 - Use a loop to extract each digit using modulo and reverse the number.
 - Display the reversed number.
+```
+DECLARE
+    n NUMBER := &n;
+    r NUMBER := 0;
+BEGIN
+    WHILE n > 0 LOOP
+        r := r * 10 + MOD(n, 10);
+        n := TRUNC(n / 10);
+    END LOOP;
 
+    DBMS_OUTPUT.PUT_LINE('Reversed number is: ' || r);
+END;
+/
+```
 **Expected Output:**  
 n = 1535  
 Reversed number is 5351
@@ -85,7 +148,22 @@ Reversed number is 5351
 - Declare three numeric variables `a`, `b`, and `c`.
 - Use nested `IF-ELSIF-ELSE` conditions to find the largest among the three.
 - Display the largest number.
-
+```
+DECLARE
+    a NUMBER := &a;
+    b NUMBER := &b;
+    c NUMBER := &c;
+BEGIN
+    IF a >= b AND a >= c THEN
+        DBMS_OUTPUT.PUT_LINE('Largest number is: ' || a);
+    ELSIF b >= c THEN
+        DBMS_OUTPUT.PUT_LINE('Largest number is: ' || b);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Largest number is: ' || c);
+    END IF;
+END;
+/
+```
 **Expected Output:**  
 a = 10, b = 9, c = 15  
 Largest of three number is 15
